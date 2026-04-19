@@ -123,34 +123,11 @@ final class ArrayDecoders
      *
      * @template T
      * @param Decoder<mixed, T> $dec
-     * @return FieldDecoder&Decoder<array, T>
+     * @return FieldDecoder<mixed, T>
      */
     public static function field(string $name, Decoder $dec): FieldDecoder
     {
-        return new class ($name, $dec) implements FieldDecoder {
-            use DecoderTrait;
-
-            public function __construct(
-                private readonly string $name,
-                private readonly Decoder $dec,
-            ) {
-            }
-
-            public function fieldName(): string
-            {
-                return $this->name;
-            }
-
-            public function decode(mixed $in, ?Path $path = null): Result
-            {
-                $p = $path ?? Path::root();
-                $fieldPath = $p->append($this->name);
-                if (!is_array($in) || !array_key_exists($this->name, $in)) {
-                    return Result::fail($fieldPath, ErrorCodes::Required->value, 'is required');
-                }
-                return $this->dec->decode($in[$this->name], $fieldPath);
-            }
-        };
+        return new ArrayFieldDecoder($name, $dec);
     }
 
     /**
