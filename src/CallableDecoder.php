@@ -16,10 +16,20 @@ final class CallableDecoder implements Decoder
     /** @use DecoderTrait<I, T> */
     use DecoderTrait;
 
-    private function __construct(private readonly \Closure $fn)
+    /**
+     * @param \Closure(I, Path): Result<T> $fn
+     */
+    private function __construct(
+        /** @var \Closure(I, Path): Result<T> */
+        private readonly \Closure $fn
+    )
     {
     }
 
+    /**
+     * @param callable(I, Path): T $fn
+     * @return self<I, T>
+     */
     public static function of(callable $fn): self
     {
         return new self(\Closure::fromCallable($fn));

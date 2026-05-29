@@ -56,7 +56,6 @@ final class Decoders
             if ($r instanceof Ok) {
                 return $r;
             }
-            assert($r instanceof Err);
             if (self::allRequired($r->issues)) {
                 $value = is_callable($fallback) ? $fallback($r->issues) : $fallback;
                 return Result::ok($value);
@@ -81,7 +80,6 @@ final class Decoders
             if ($r instanceof Ok) {
                 return $r;
             }
-            assert($r instanceof Err);
             $value = is_callable($fallback) ? $fallback($r->issues) : $fallback;
             return Result::ok($value);
         });
@@ -104,7 +102,6 @@ final class Decoders
                 if ($r instanceof Ok) {
                     return $r;
                 }
-                assert($r instanceof Err);
                 $allIssues = $allIssues->merge($r->issues);
             }
             return Result::err($allIssues);
@@ -145,7 +142,6 @@ final class Decoders
             if ($result instanceof Ok) {
                 return Result::err($issues);
             }
-            assert($result instanceof Err);
             return Result::err($result->issues->merge($issues));
         });
     }

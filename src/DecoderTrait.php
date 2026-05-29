@@ -9,13 +9,15 @@ namespace Raoh;
  *
  * @template I
  * @template T
+ *
+ * @phpstan-require-implements Decoder<I, T>
  */
 trait DecoderTrait
 {
     /**
      * @template U
      * @param callable(T): U $f
-     * @return Decoder<I, U>
+     * @return CallableDecoder<I, covariant U>
      */
     public function map(callable $f): Decoder
     {
@@ -27,7 +29,7 @@ trait DecoderTrait
     /**
      * @template U
      * @param callable(T): Result<U> $f
-     * @return Decoder<I, U>
+     * @return CallableDecoder<I, covariant U>
      */
     public function flatMap(callable $f): Decoder
     {
@@ -48,7 +50,7 @@ trait DecoderTrait
     /**
      * @template U
      * @param Decoder<T, U> $next
-     * @return Decoder<I, U>
+     * @return CallableDecoder<I, covariant U>
      */
     public function pipe(Decoder $next): Decoder
     {
@@ -59,7 +61,7 @@ trait DecoderTrait
     }
 
     /**
-     * @return Decoder<list<I>, list<T>>
+     * @return CallableDecoder<list<I>, list<T>>
      */
     public function asList(): Decoder
     {

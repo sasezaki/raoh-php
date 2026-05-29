@@ -6,6 +6,8 @@ namespace Raoh;
 
 /**
  * @template T
+ *
+ * @phpstan-sealed Ok|Err
  */
 abstract readonly class Result
 {
@@ -62,21 +64,21 @@ abstract readonly class Result
     /**
      * @template U
      * @param callable(T): U $f
-     * @return Result<U>
+     *
+     * @phpstan-return ($this is Ok ? Ok<U> : Err<U>)
      */
     public function map(callable $f): Result
     {
         if ($this instanceof Ok) {
             return Result::ok($f($this->value));
         }
-        /** @var Err<U> */
         return $this;
     }
 
     /**
      * @template U
      * @param callable(T): Result<U> $f
-     * @return Result<U>
+     * @phpstan-return ($this is Ok ? Ok<U> : Err<U>)
      */
     public function flatMap(callable $f): Result
     {
