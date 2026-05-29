@@ -12,5 +12,6 @@ parameters:
 #        - '#Method Raoh\\CallableDecoder::of\(\) return type with generic class Raoh\\CallableDecoder does not specify its types#'
 #        - '#Method Raoh\\CallableEncoder::of\(\) return type with generic class Raoh\\CallableEncoder does not specify its types#'
 #
-#includes:
+includes:
+    - vendor/kayw-geek/phpstan-type-trace/extension.neon
 #    - phpstan-baseline.neon
