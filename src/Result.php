@@ -22,7 +22,7 @@ abstract readonly class Result
     }
 
     /**
-     * @return Err<never>
+     * @return Err<Issues>
      */
     public static function err(Issues $issues): Err
     {
@@ -30,7 +30,7 @@ abstract readonly class Result
     }
 
     /**
-     * @return Err<never>
+     * @return Err<Issues>
      * @param array<string, mixed> $meta
      */
     public static function fail(
@@ -43,7 +43,7 @@ abstract readonly class Result
     }
 
     /**
-     * @return Err<never>
+     * @return Err<Issues>
      * @param array<string, mixed> $meta
      */
     public static function failAtRoot(string $code, string $message, array $meta = []): Err
@@ -65,7 +65,7 @@ abstract readonly class Result
      * @template U
      * @param callable(T): U $f
      *
-     * @phpstan-return ($this is Ok ? Ok<U> : Err<U>)
+     * @phpstan-return ($this is Ok ? Ok<covariant U> : $this)
      */
     public function map(callable $f): Result
     {
@@ -78,7 +78,7 @@ abstract readonly class Result
     /**
      * @template U
      * @param callable(T): Result<U> $f
-     * @phpstan-return ($this is Ok ? Ok<U> : Err<U>)
+     * @phpstan-return ($this is Ok ? Result<U> : $this)
      */
     public function flatMap(callable $f): Result
     {
@@ -99,7 +99,6 @@ abstract readonly class Result
         if ($this instanceof Ok) {
             return $onOk($this->value);
         }
-        /** @var Err<T> $this */
         return $onErr($this->issues);
     }
 
@@ -161,7 +160,7 @@ abstract readonly class Result
      * @template U
      * @param list<I> $items
      * @param callable(I, Path): Result<U> $f
-     * @return Result<list<U>>
+     * @return Ok<list<mixed>>|Err<Issues>
      */
     public static function traverse(array $items, callable $f, ?Path $basePath = null): Result
     {
@@ -174,7 +173,6 @@ abstract readonly class Result
             if ($r instanceof Ok) {
                 $values[] = $r->value;
             } else {
-                /** @var Err<U> $r */
                 $accumulated = $accumulated->merge($r->issues);
             }
         }

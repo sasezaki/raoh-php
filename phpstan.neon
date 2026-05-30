@@ -3,7 +3,6 @@ parameters:
     paths:
         - src
     treatPhpDocTypesAsCertain: false
-#    ignoreErrors:
 #        # FieldDecoder return type: anonymous class in ArrayDecoders::field() cannot carry generic annotations.
 #        # Extracting to a named class would fix this but breaks the encapsulation of the internal implementation.
 #        - '#return type with generic interface Raoh\\FieldDecoder does not specify its types#'

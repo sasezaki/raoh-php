@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Raoh;
 
 /**
- * @template T
+ * @template T of Issues
  * @extends Result<T>
  */
 final readonly class Err extends Result
 {
-    public function __construct(public readonly Issues $issues)
+    public function __construct(
+        /** @var T */
+        public readonly Issues $issues
+    )
     {
     }
 

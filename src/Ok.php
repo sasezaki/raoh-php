@@ -13,7 +13,10 @@ final readonly class Ok extends Result
     /**
      * @param T $value
      */
-    public function __construct(public readonly mixed $value)
+    public function __construct(
+        /** @var T */
+        public readonly mixed $value
+    )
     {
     }
 

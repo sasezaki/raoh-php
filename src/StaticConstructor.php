@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Raoh;
 
 /**
+ * @api
+ *
  * Provides a static factory method `of()` as a first-class callable shorthand
  * for constructor invocation in decoder chains.
  *
